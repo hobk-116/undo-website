@@ -1,5 +1,17 @@
 # Changelog
 
+- Bổ sung bộ lọc theo mức giá và dòng sản phẩm, sắp xếp theo giá, danh sách yêu thích lưu qua localStorage và bảng so sánh nhanh 6 dòng cốc tại trang Bộ sưu tập.
+
+- Thêm khung tùy biến chữ in và ảnh xem trước cho dòng Cốc tự thiết kế, nút lưu yêu thích và nút sao chép liên kết trên trang chi tiết sản phẩm.
+
+- Thêm ô nhập mã ưu đãi ở trang thanh toán (UNDO10, COMBO20K), tự động điền thông tin người nhận khi đang đăng nhập, thông tin chuyển khoản kèm nút sao chép, hủy đơn cục bộ trên trang theo dõi đơn hàng và liên kết từ khối chính sách trang chủ tới các trang chính sách tương ứng.
+
+- Sửa tìm kiếm qua đường dẫn từ trang chủ và trang con để không phân biệt chữ hoa thường, đồng thời căn giữa dòng mô tả khi chưa có kết quả phù hợp.
+
+- Giữ cột thông tin mua hàng cố định khi cuộn ở trang sản phẩm desktop, khôi phục focus khi đóng hộp tìm kiếm hoặc menu điện thoại bằng phím Escape, và giữ khoảng đệm đáy footer cho nút Liên hệ trên mọi kích thước màn hình.
+
+- Gọn lại header các trang hỗ trợ trên điện thoại, trỏ liên kết Tính năng ở footer về đúng khối Tính năng nổi bật và dọn các đoạn CSS, JS không còn sử dụng.
+
 - Bỏ nút "Chọn phân loại" và căn lại khoảng cách dòng số phân loại ở cả lưới sản phẩm chính lẫn khối "Các dòng cốc khác của UnDo".
 
 - Thiết kế lại bố cục trang chi tiết sản phẩm theo 3 tầng: thêm dải ảnh thu nhỏ các phân loại, cụm mua hàng gọn, bảng thông số tiêu chuẩn, hướng dẫn sử dụng gấp gọn và khối các dòng cốc khác.
