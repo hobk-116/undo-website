@@ -376,6 +376,7 @@ summary::after{flex-shrink:0}
 .password-field input{padding-inline-end:72px}
 .password-toggle{position:absolute;inset-inline-end:4px;top:4px;min-height:40px;min-width:56px;padding:var(--space-xs);color:var(--color-ink);background:transparent;border:0;border-radius:var(--radius-card);font:inherit;cursor:pointer}
 .auth-switch{text-align:center;font-size:var(--text-sm)}
+.auth-switch+.auth-switch{margin-top:var(--space-xs)}
 .auth-switch a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .account-content .fineprint{margin-top:var(--space-xs)}
 
@@ -443,7 +444,7 @@ summary::after{flex-shrink:0}
 .header .nav,.support-header .nav{min-height:64px;height:auto;gap:var(--space-lg)}
 .footer-brand .brand{width:144px;height:56px}
 .footer-brand .brand img{width:144px;height:144px}
-@media(max-width:1100px) and (min-width:901px){.menu{gap:var(--space-sm)}.header .brand,.support-header .brand{width:112px}.header .brand img,.support-header .brand img{width:112px;height:112px}}
+@media(max-width:1100px) and (min-width:901px){.header .nav{gap:var(--space-sm)}.menu{gap:var(--space-xs)}.header .brand,.support-header .brand{width:112px}.header .brand img,.support-header .brand img{width:112px;height:112px}}
 @media(max-width:900px){.header .nav{min-height:56px}.header .brand,.support-header .brand{width:96px;height:44px}.header .brand img,.support-header .brand img{width:96px;height:96px}.support-header .nav{gap:var(--space-sm)}}
 
 /* Moderate wordmark size, balanced with navigation text. */
@@ -477,9 +478,11 @@ summary::after{flex-shrink:0}
 .order-lookup .btn,#floatingContactPanel a{min-height:44px}
 .tracked-order{padding-block:var(--space-lg)}
 .tracked-order h2 span{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.recent-orders{margin-top:var(--space-xl);padding-top:var(--space-lg);border-top:1px solid var(--color-rule)}
+.recent-orders h2{font-size:var(--text-xl);margin-bottom:var(--space-xs)}
 .order-history{list-style:none;padding:0;margin-block:var(--space-lg)}
 .order-history li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);flex-wrap:wrap;padding-block:var(--space-md);border-top:1px solid var(--color-rule)}
-.order-history h2{font-family:var(--font-body);font-size:var(--text-md);overflow-wrap:anywhere}
+.order-history h2,.order-history h3{font-family:var(--font-body);font-size:var(--text-md);overflow-wrap:anywhere}
 .order-history p{margin:0}
 .orders-page #orderHistoryEmpty a{text-decoration:underline}
 .order-error{color:var(--color-error);margin-block:var(--space-md)}

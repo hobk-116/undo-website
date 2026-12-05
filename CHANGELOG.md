@@ -1,5 +1,7 @@
 # Changelog
 
+- Hỗ trợ người mua không đăng nhập xem danh sách đơn hàng gần đây và theo dõi chi tiết đơn trực tiếp tại trang theo dõi đơn hàng; thêm mục Theo dõi đơn hàng lên thanh điều hướng đầu trang ở mọi trang và liên kết nhanh từ trang đăng nhập, đăng ký.
+
 - Bổ sung bộ lọc theo mức giá và dòng sản phẩm, sắp xếp theo giá, danh sách yêu thích lưu qua localStorage và bảng so sánh nhanh 6 dòng cốc tại trang Bộ sưu tập.
 
 - Thêm khung tùy biến chữ in và ảnh xem trước cho dòng Cốc tự thiết kế, nút lưu yêu thích và nút sao chép liên kết trên trang chi tiết sản phẩm.

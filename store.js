@@ -288,11 +288,46 @@ function readOrder(code) {
   return order;
 }
 
+function listLocalOrders() {
+  const orders = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith('undo_order_')) continue;
+      const order = readOrder(key.slice('undo_order_'.length));
+      if (order) orders.push(order);
+    }
+  } catch {}
+  return orders.sort((a, b) => b.createdAt - a.createdAt);
+}
+
+let refreshTracking = () => {};
 const trackOrderForm = $('trackOrderForm');
 if (trackOrderForm) {
   const field = $('trackingCode');
   const message = $('trackingMessage');
   const details = $('trackedOrder');
+  const recentSection = $('recentOrdersSection');
+  const recentList = $('recentOrders');
+
+  function renderRecentOrders(activeCode = '') {
+    if (!recentSection || !recentList) return;
+    const orders = listLocalOrders();
+    recentSection.hidden = orders.length === 0;
+    if (!orders.length) {
+      recentList.replaceChildren();
+      return;
+    }
+    recentList.innerHTML = orders.map(order => `
+      <li>
+        <div>
+          <h3>${order.code}</h3>
+          <p><time datetime="${new Date(order.createdAt).toISOString()}">${orderDate.format(order.createdAt)}</time></p>
+          <p>${escapeHtml(order.status)} · ${escapeHtml(order.total)}</p>
+        </div>
+        <a class="btn small secondary" href="#${order.code}" data-track-code="${order.code}"${activeCode === order.code ? ' aria-current="true"' : ''} aria-label="Xem đơn hàng ${order.code}">Xem chi tiết</a>
+      </li>`).join('');
+  }
 
   function showTrackedOrder(code, focusResult = false) {
     const order = readOrder(code);
@@ -301,6 +336,7 @@ if (trackOrderForm) {
     message.hidden = !code || Boolean(order);
     message.textContent = message.hidden ? '' : 'Không tìm thấy đơn hàng. Kiểm tra lại mã đơn và trình duyệt đã dùng để đặt hàng.';
     field.setAttribute('aria-invalid', String(!message.hidden));
+    renderRecentOrders(order ? order.code : '');
     if (!order) return;
 
     const items = order.items.map(item => {
@@ -367,6 +403,16 @@ if (trackOrderForm) {
     field.removeAttribute('aria-invalid');
     message.hidden = true;
   });
+  recentList?.addEventListener('click', event => {
+    const link = event.target.closest('a[data-track-code]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const code = link.dataset.trackCode;
+    field.value = code;
+    history.replaceState(null, '', '#' + code);
+    showTrackedOrder(code, true);
+  });
+  refreshTracking = readTrackingLink;
   window.addEventListener('hashchange', readTrackingLink);
   readTrackingLink();
 }
@@ -464,8 +510,8 @@ $('registerForm')?.addEventListener('submit',async e=>{
 });
 for(const form of [$('registerForm'),$('loginForm')])form?.addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('');if(form.id==='registerForm'&&e.target.name==='password')form.elements.confirmPassword.setCustomValidity('');$('accountError').hidden=true;});
 $('accountContinue')?.addEventListener('click',()=>{location.href='bo-suu-tap.html'});
-window.addEventListener('pageshow',event=>{if(!event.persisted)return;cart=normalizeCart(read('cart',[]));wishlist=normalizeWishlist(read('wishlist',[]));try{signedIn=sessionStorage.getItem(sessionKey)==='guest'&&!!sessionStorage.getItem('undo_session_credentials');const value=JSON.parse(sessionStorage.getItem(profileKey));profile=value&&typeof value.name==='string'&&typeof value.email==='string'&&value.name.length<=100&&value.email.length<=254?value:null}catch{}renderAccount();renderOrderHistory();renderProducts();renderCart();renderCheckout()});
-window.addEventListener('storage',e=>{if(e.key==='undo_wishlist'){wishlist=normalizeWishlist(read('wishlist',[]));renderProducts();renderCart();return}if(e.key!=='undo_cart'&&e.key!==null)return;cart=normalizeCart(read('cart',[]));if(e.key===null)wishlist=normalizeWishlist(read('wishlist',[]));if(active==='confirmOrderModal')backToCheckout();renderProducts();renderCart();renderCheckout()});
+window.addEventListener('pageshow',event=>{if(!event.persisted)return;cart=normalizeCart(read('cart',[]));wishlist=normalizeWishlist(read('wishlist',[]));try{signedIn=sessionStorage.getItem(sessionKey)==='guest'&&!!sessionStorage.getItem('undo_session_credentials');const value=JSON.parse(sessionStorage.getItem(profileKey));profile=value&&typeof value.name==='string'&&typeof value.email==='string'&&value.name.length<=100&&value.email.length<=254?value:null}catch{}renderAccount();renderOrderHistory();refreshTracking();renderProducts();renderCart();renderCheckout()});
+window.addEventListener('storage',e=>{if(e.key==='undo_wishlist'){wishlist=normalizeWishlist(read('wishlist',[]));renderProducts();renderCart();return}if(e.key===null||(e.key&&e.key.startsWith('undo_order_'))){refreshTracking();renderOrderHistory();if(e.key!==null)return}if(e.key!=='undo_cart'&&e.key!==null)return;cart=normalizeCart(read('cart',[]));if(e.key===null)wishlist=normalizeWishlist(read('wishlist',[]));if(active==='confirmOrderModal')backToCheckout();renderProducts();renderCart();renderCheckout()});
 renderProducts();renderCart();renderCheckout();
 if($('productModalContent'))viewProduct(new URLSearchParams(location.search).get('id')||'p1v1');
 if(location.pathname.endsWith('/dang-ky.html')&&!signedIn){$('accountGuest').hidden=true;$('registerForm').hidden=false;$('accountTitle').textContent='Tạo tài khoản'}
